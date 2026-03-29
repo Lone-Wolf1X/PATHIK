@@ -1,0 +1,9 @@
+# Copy this file to local.properties and fill in your API keys.
+# local.properties is gitignored — never commit real keys.
+
+sdk.dir=/path/to/your/android/sdk
+
+# Google Maps API Keys per environment
+MAPS_KEY_DEV=YOUR_DEV_GOOGLE_MAPS_KEY
+MAPS_KEY_BETA=YOUR_BETA_GOOGLE_MAPS_KEY
+MAPS_KEY_PROD=YOUR_PROD_GOOGLE_MAPS_KEY

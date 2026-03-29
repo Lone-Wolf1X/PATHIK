@@ -1,0 +1,70 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isLoggedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return request.auth.uid == uid;
+    }
+
+    function isValidUser() {
+      return isLoggedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    // ── Users ──────────────────────────────────────────────────────────────
+    match /users/{uid} {
+      allow read: if isLoggedIn();
+      allow create: if isOwner(uid);
+      allow update: if isOwner(uid);
+      allow delete: if false;
+    }
+
+    // ── Drivers ────────────────────────────────────────────────────────────
+    match /drivers/{uid} {
+      // Anyone logged in can read driver info (for map display)
+      allow read: if isLoggedIn();
+      // Only the driver can write their own profile
+      allow create, update: if isOwner(uid);
+      allow delete: if false;
+    }
+
+    // ── Trips ──────────────────────────────────────────────────────────────
+    match /trips/{tripId} {
+      // Rider can read their own trip
+      // Driver can read any searching trip or their accepted trip
+      allow read: if isLoggedIn() && (
+        resource.data.riderId == request.auth.uid ||
+        resource.data.driverId == request.auth.uid ||
+        resource.data.status == 'searching'
+      );
+
+      // Only rider can create a trip
+      allow create: if isLoggedIn() &&
+        request.resource.data.riderId == request.auth.uid;
+
+      // Rider can cancel; driver can accept and update status
+      allow update: if isLoggedIn() && (
+        // Rider can cancel or rate
+        (resource.data.riderId == request.auth.uid &&
+          (request.resource.data.status == 'cancelled' ||
+           request.resource.data.keys().hasAny(['driverRating']))) ||
+        // Driver can accept, update status, complete
+        (resource.data.status == 'searching' ||
+         resource.data.driverId == request.auth.uid)
+      );
+
+      allow delete: if false;
+    }
+
+    // ── Ratings ────────────────────────────────────────────────────────────
+    match /ratings/{ratingId} {
+      allow read: if isLoggedIn();
+      allow create: if isLoggedIn();
+      allow update, delete: if false;
+    }
+  }
+}

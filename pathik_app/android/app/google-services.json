@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "67305203620",
+    "project_id": "pathik-b0d9f",
+    "storage_bucket": "pathik-b0d9f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:67305203620:android:79b18ca2cf0b295228c331",
+        "android_client_info": {
+          "package_name": "com.example.pathik"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAaBPyv0Mv4A3DSW_M3QfcDOK3emK_sU-I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

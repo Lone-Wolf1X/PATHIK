@@ -1,0 +1,68 @@
+type User @table {
+  authId: String!
+  role: String!
+  displayName: String!
+  phoneNumber: String!
+  createdAt: Timestamp!
+  email: String
+  photoUrl: String
+  bio: String
+  dateOfBirth: Date
+}
+
+type Vehicle @table {
+  driver: User!
+  licensePlateNumber: String!
+  make: String!
+  model: String!
+  type: String!
+  capacity: Int!
+  year: Int!
+  registrationExpiryDate: Date!
+  insuranceExpiryDate: Date!
+  createdAt: Timestamp!
+  color: String
+  photoUrl: String
+}
+
+type Ride @table {
+  passenger: User!
+  pickupLatitude: Float!
+  pickupLongitude: Float!
+  dropoffLatitude: Float!
+  dropoffLongitude: Float!
+  status: String!
+  fareEstimate: Float!
+  actualFare: Float
+  requestedVehicleType: String!
+  createdAt: Timestamp!
+  driver: User
+  vehicle: Vehicle
+  pickupTime: Timestamp
+  dropoffTime: Timestamp
+  passengerRating: Int
+  driverRating: Int
+  passengerFeedback: String
+  driverFeedback: String
+  paymentMethod: String
+}
+
+type Location @table {
+  user: User!
+  name: String!
+  latitude: Float!
+  longitude: Float!
+  createdAt: Timestamp!
+  description: String
+  type: String
+}
+
+type Notification @table {
+  user: User!
+  type: String!
+  message: String!
+  isRead: Boolean!
+  createdAt: Timestamp!
+  ride: Ride
+  link: String
+}

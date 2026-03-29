@@ -1,0 +1,33 @@
+mutation CreateDemoData @transaction @auth(level: USER, insecureReason: "This is a seed data mutation, only authorized users should be able to seed the database.") {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      username: "demouser1",
+      email: "demouser1@example.com",
+      createdAt: "2023-01-01T00:00:00Z"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      username: "demouser2",
+      email: "demouser2@example.com",
+      createdAt: "2023-01-02T00:00:00Z"
+    }
+  ])
+  post_insertMany(data: [
+    {
+      userUid: "550e8400-e29b-41d4-a716-446655440000",
+      text: "This is the first post from demouser1!",
+      createdAt: "2023-01-01T01:00:00Z"
+    },
+    {
+      userUid: "550e8400-e29b-41d4-a716-446655440001",
+      text: "Hello from demouser2, enjoying Data Connect!",
+      createdAt: "2023-01-02T01:00:00Z"
+    },
+    {
+      userUid: "550e8400-e29b-41d4-a716-446655440000",
+      text: "Another great day building apps with Firebase!",
+      createdAt: "2023-01-03T09:30:00Z"
+    }
+  ])
+}

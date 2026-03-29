@@ -1,0 +1,36 @@
+query ListAllProducts @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  products {
+    id
+    name
+    description
+    price
+    category
+  }
+}
+
+query GetUserProfile @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  users(where: {uid: {eq_expr: "auth.uid"}}) {
+    uid
+    username
+    email
+    avatarUrl
+    bio
+  }
+}
+
+mutation CreateProduct($name: String!, $description: String!, $price: Float!, $category: String!) @auth(expr: "auth.token.admin == true") {
+  product_insert(data: {
+    name: $name,
+    description: $description,
+    price: $price,
+    category: $category
+  })
+}
+
+mutation UpdateUserProfile($username: String, $avatarUrl: String, $bio: String) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  user_update(key: {uid: {eq_expr: "auth.uid"}}, data: {
+    username: $username,
+    avatarUrl: $avatarUrl,
+    bio: $bio
+  })
+}
